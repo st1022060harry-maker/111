@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寵物專門店</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #93c5fd);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    header {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #ffd700; }
+    .cart-button {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 0 6px;
+      font-size: 0.8rem;
+    }
+    section {
+      display: none;
+      padding: 3rem 2rem;
+      min-height: 85vh;
+      animation: slideIn 0.6s ease;
+    }
+    section.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .text-content { max-width: 500px; }
+    h1, h2 { margin-top: 0; color: #1e3a8a; }
+    p { line-height: 1.6; }
+    .illustration { width: 280px; max-width: 90vw; animation: float 3s ease-in-out infinite; }
+    footer {
+      text-align: center;
+      background: #1e3a8a;
+      color: white;
+      padding: 1rem;
+    }
+    button {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #274bbf; }
+    @keyframes slideIn {
+      from {opacity:0; transform: translateX(50px);}
+      to {opacity:1; transform: translateX(0);}
+    }
+    @keyframes float {
+      0%,100% {transform:translateY(0);}
+      50% {transform:translateY(-10px);}
+    }
+    form input, form textarea { width:100%; padding:0.5rem; margin:0.3rem 0; border:1px solid #ccc; border-radius:6px; }
+    /* 商品列表 */
+    .product-list { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; }
+    .product { background:#fff; border-radius:12px; padding:15px; width:180px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    .product svg { width:100px; height:100px; margin-bottom:10px; }
+    /* 購物車 modal */
+    .cart-modal {
+      display:none;
+      position:fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+      justify-content:center;
+      align-items:center;
+      z-index:2000;
+    }
+    .cart-content {
+      background:#fff;
+      padding:20px;
+      border-radius:12px;
+      width:90%;
+      max-width:400px;
+      max-height:80%;
+      overflow-y:auto;
+    }
+    .cart-content h3 { margin-top:0; }
+    .cart-item { display:flex; justify-content:space-between; margin:8px 0; }
+    .close-cart { float:right; cursor:pointer; font-weight:bold; color:#1e3a8a; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🐾 寵物專門店</div>
+    <nav>
+      <a href="#" onclick="showPage('home')">首頁</a>
+      <a href="#" onclick="showPage('about')">關於我們</a>
+      <a href="#" onclick="showPage('shop')">商店</a>
+      <a href="#" onclick="showPage('services')">服務</a>
+      <a href="#" onclick="showPage('contact')">聯絡我們</a>
+    </nav>
+    <div class="cart-button" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></div>
+  </header>
+
+  <!-- 首頁 -->
+  <section id="home" class="active">
+    <svg class="illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="180" cy="180" r="60" fill="#fff"/>
+      <circle cx="320" cy="180" r="60" fill="#fff"/>
+      <ellipse cx="250" cy="300" rx="120" ry="100" fill="#fff"/>
+      <circle cx="210" cy="170" r="12" fill="#000"/>
+      <circle cx="290" cy="170" r="12" fill="#000"/>
+      <circle cx="250" cy="220" r="15" fill="#ff6b6b"/>
+    </svg>
+    <div class="text-content">
+      <h1>歡迎來到寵物專門店</h1>
+      <p>這裡是毛孩的天堂，無論是食品、玩具，還是專業服務，您都能在這裡找到最合適的選擇。</p>
+      <button onclick="showPage('shop')">立即選購</button>
+    </div>
+  </section>
+
+  <!-- 關於我們 -->
+  <section id="about">
+    <svg class="illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="160" cy="180" r="50" fill="#60a5fa"/>
+      <circle cx="350" cy="200" r="70" fill="#93c5fd"/>
+      <rect x="140" y="250" width="250" height="180" rx="30" fill="#bfdbfe"/>
+    </svg>
+    <div class="text-content">
+      <h2>關於我們</h2>
+      <p>我們是一群熱愛寵物的人，致力於提供高品質的商品與專業服務。我們相信每隻毛孩都值得最好的照顧與愛護。</p>
+    </div>
+  </section>
+
+  <!-- 商店 -->
+  <section id="shop">
+    <div class="text-content">
+      <h2>商店</h2>
+      <p>選擇您喜愛的寵物用品：</p>
+      <div class="product-list" id="productList">
+        <!-- 商品示例 -->
+        <div class="product">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fbbf24"/></svg>
+          <p>狗飼料</p>
+          <p>$500</p>
+          <button onclick="addToCart('狗飼料',500)">加入購物車</button>
+        </div>
+        <div class="product">
+          <svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" fill="#60a5fa"/></svg>
+          <p>貓抓板</p>
+          <p>$300</p>
+          <button onclick="addToCart('貓抓板',300)">加入購物車</button>
+        </div>
+        <div class="product">
+          <svg viewBox="0 0 64 64"><polygon points="32,4 60,60 4,60" fill="#f87171"/></svg>
+          <p>狗玩具</p>
+          <p>$150</p>
+          <button onclick="addToCart('狗玩具',150)">加入購物車</button>
+        </div>
+        <div class="product">
+          <svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="28" ry="20" fill="#34d399"/></svg>
+          <p>貓砂盆</p>
+          <p>$400</p>
+          <button onclick="addToCart('貓砂盆',400)">加入購物車</button>
+        </div>
+        <div class="product">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#a78bfa"/></svg>
+          <p>寵物項圈</p>
+          <p>$200</p>
+          <button onclick="addToCart('寵物項圈',200)">加入購物車</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服務 -->
+  <section id="services">
+    <svg class="illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect x="120" y="300" width="280" height="120" rx="60" fill="#60a5fa"/>
+      <circle cx="180" cy="260" r="40" fill="#fff"/>
+      <circle cx="330" cy="260" r="40" fill="#fff"/>
+      <path d="M200 350 Q250 380 300 350" stroke="#fff" stroke-width="10" fill="none"/>
+    </svg>
+    <div class="text-content">
+      <h2>服務</h2>
+      <p>我們提供以下專業服務：</p>
+      <ul>
+        <li>✂️ 寵物美容</li>
+        <li>🩺 健康檢查</li>
+        <li>🏠 寄宿與照護</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 聯絡我們 -->
+  <section id="contact">
+    <svg class="illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="200" r="100" fill="#93c5fd"/>
+      <rect x="176" y="220" width="160" height="100" rx="20" fill="#fff"/>
+      <path d="M176 220 L256 270 L336 220" stroke="#60a5fa" stroke-width="6" fill="none"/>
+    </svg>
+    <div class="text-content">
+      <h2>聯絡我們</h2>
+      <p>📍 地址：台北市寵物路123號</p>
+      <p>📞 電話：(02) 1234-5678</p>
+      <p>✉️ Email: petshop@example.com</p>
+      <form>
+        <input type="text" placeholder="您的姓名" required><br>
+        <input type="email" placeholder="您的Email" required><br>
+        <textarea placeholder="您的訊息"></textarea><br>
+        <button type="submit">送出</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 購物車 modal -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close-cart" onclick="toggleCart()">✖</span>
+      <h3>購物車</h3>
+      <div id="cartItems"></div>
+      <p><strong>總價: $<span id="cartTotal">0</span></strong></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 寵物專門店. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showPage(pageId){
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    // 購物車功能
+    let cart = [];
+    function addToCart(name, price){
+      cart.push({name, price});
+      document.getElementById('cartCount').innerText = cart.length;
+      alert(name + ' 已加入購物車');
+    }
+
+    function toggleCart(){
+      const modal = document.getElementById('cartModal');
+      if(modal.style.display === 'flex'){
+        modal.style.display = 'none';
+      } else {
+        updateCartDisplay();
+        modal.style.display = 'flex';
+      }
+    }
+
+    function updateCartDisplay(){
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = '';
+      let total = 0;
+      cart.forEach((item,index)=>{
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `<span>${item.name}</span> <span>$${item.price} <button onclick="removeFromCart(${index})">移除</button></span>`;
+        cartItems.appendChild(div);
+      });
+      document.getElementById('cartTotal').innerText = total;
+    }
+
+    function removeFromCart(index){
+      cart.splice(index,1);
+      document.getElementById('cartCount').innerText = cart.length;
+      updateCartDisplay();
+    }
+  </script>
+</body>
+</html>
